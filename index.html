@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>اكشف هديتك - صفحة هبوط</title>
+  <title>هدية خاصة لك</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,89 +14,89 @@
 
     body {
       min-height: 100vh;
-      background: #0f172a;
-      color: #f8fafc;
+      background: radial-gradient(circle at top right, #ffe4ec, #fff1f2 45%, #fde8e1 100%);
+      color: #4a1525;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 20px;
       overflow-x: hidden;
     }
 
-    .landing-card {
+    .gift-card {
       width: 100%;
       max-width: 420px;
-      background: #1e293b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 24px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 2px solid #fbcfe8;
+      border-radius: 28px;
+      padding: 26px 22px;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 22px 50px rgba(190, 24, 93, 0.14);
     }
 
-    .badge {
+    .gift-tag {
       display: inline-block;
-      background: rgba(249, 115, 22, 0.15);
-      color: #fb923c;
-      padding: 6px 12px;
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      padding: 6px 14px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       margin-bottom: 12px;
     }
 
     h1 {
       font-size: 24px;
+      color: #881337;
       margin-bottom: 8px;
     }
 
-    p.sub {
-      color: #94a3b8;
+    p.hint {
       font-size: 14px;
+      color: #9f1239;
+      opacity: 0.85;
       line-height: 1.6;
       margin-bottom: 20px;
     }
 
-    .scratch-wrapper {
+    .scratch-area {
       position: relative;
       width: 100%;
-      height: 190px;
-      border-radius: 18px;
+      height: 215px;
+      border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(135deg, #fff7ed, #ffedd5);
-      color: #0f172a;
+      background: linear-gradient(145deg, #dc2626, #991b1b);
+      border: 2px solid #fca5a5;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      padding: 18px;
       user-select: none;
       -webkit-user-select: none;
+      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.2);
       margin-bottom: 18px;
     }
 
-    .prize-title {
-      font-size: 14px;
-      color: #ea580c;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .prize-value {
-      font-size: 28px;
+    .main-wish {
+      font-size: 24px;
       font-weight: 900;
-      color: #111827;
-      margin-bottom: 8px;
+      color: #ffffff;
+      line-height: 1.45;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      margin-bottom: 10px;
     }
 
-    .promo-code {
-      background: #111827;
-      color: #fb923c;
-      padding: 6px 14px;
-      border-radius: 8px;
+    .sub-wish {
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 1px;
-      font-size: 15px;
+      color: #fef08a;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 6px 16px;
+      border-radius: 999px;
+      line-height: 1.4;
     }
 
     canvas#scratchCanvas {
@@ -107,7 +107,7 @@
       touch-action: none;
       cursor: grab;
       z-index: 2;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.45s ease;
     }
 
     canvas#scratchCanvas.revealed {
@@ -115,192 +115,182 @@
       pointer-events: none;
     }
 
-    .cta-btn {
-      display: block;
+    .status-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: #be123c;
+      min-height: 20px;
+      margin-bottom: 12px;
+    }
+
+    .replay-btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
-      border-radius: 14px;
-      background: #f97316;
-      color: #fff;
-      font-size: 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #ffffff;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, background 0.2s ease;
+      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .cta-btn:hover {
-      background: #ea580c;
+    .replay-btn:hover {
+      opacity: 0.95;
     }
 
-    .cta-btn:active {
+    .replay-btn:active {
       transform: scale(0.98);
     }
 
-    .reset-btn {
-      margin-top: 10px;
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-size: 13px;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .confetti {
+    .pop-item {
       position: fixed;
-      top: -12px;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
+      top: -20px;
+      font-size: 20px;
       pointer-events: none;
       z-index: 99;
-      animation: fall 1.8s linear forwards;
+      animation: dropGift 2.1s linear forwards;
     }
 
-    @keyframes fall {
+    @keyframes dropGift {
       to {
-        transform: translateY(105vh) rotate(540deg);
+        transform: translateY(108vh) rotate(360deg);
         opacity: 0;
       }
     }
   </style>
 </head>
 <body>
-  <div class="landing-card">
-    <span class="badge">عرض خاص لفترة محدودة</span>
-    <h1>حكّ البطاقة واكشف هديتك</h1>
-    <p class="sub">مرّر إصبعك على البطاقة بالأسفل لاكتشاف نسبة الخصم الخاصة بطلبك اليوم.</p>
+  <div class="gift-card">
+    <span class="gift-tag">مفاجأة صغيرة لك</span>
+    <h1>بطاقة إهداء خاصة</h1>
+    <p class="hint">مرّر إصبعك على الكرت ليكشف لك الرسالة المخبأة بداخله.</p>
 
-    <div class="scratch-wrapper" id="scratchBox">
-      <div class="prize-title">مبروك! لقد ربحت</div>
-      <div class="prize-value">خصم 25%</div>
-      <div class="promo-code" id="codeText">الكود: WIN25</div>
+    <div class="scratch-area" id="scratchArea">
+      <div class="main-wish">انت أجمل ايمان في العالم</div>
+      <div class="sub-wish">تحيا امووووووووونتي</div>
       <canvas id="scratchCanvas"></canvas>
     </div>
 
-    <a href="#order" class="cta-btn" id="claimBtn" onclick="copyCode()">استفد من الخصم الآن</a>
-    <button class="reset-btn" type="button" onclick="resetCard()">إعادة تجربة البطاقة</button>
+    <div class="status-note" id="statusNote">اسحب بإصبعك فوق الكرت</div>
+
+    <button class="replay-btn" type="button" onclick="resetGift()">إعادة إغلاق الكرت</button>
   </div>
 
   <script>
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
-    const wrapper = document.getElementById('scratchBox');
-    let isDrawing = false;
-    let isCompleted = false;
+    const area = document.getElementById('scratchArea');
+    const statusNote = document.getElementById('statusNote');
 
-    function initCanvas() {
-      const rect = wrapper.getBoundingClientRect();
+    let isScratching = false;
+    let isOpened = false;
+    let celebrated = false;
+
+    function setupCard() {
+      const rect = area.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      isCompleted = false;
+      isOpened = false;
+      celebrated = false;
       canvas.classList.remove('revealed');
+      statusNote.textContent = 'اسحب بإصبعك فوق الكرت';
       ctx.globalCompositeOperation = 'source-over';
 
-      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-      grad.addColorStop(0, '#334155');
-      grad.addColorStop(1, '#1e293b');
-      ctx.fillStyle = grad;
+      const foilGrad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      foilGrad.addColorStop(0, '#f472b6');
+      foilGrad.addColorStop(0.5, '#fb7185');
+      foilGrad.addColorStop(1, '#f59e0b');
+      ctx.fillStyle = foilGrad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // نمط نقاط خفيف
-      ctx.fillStyle = 'rgba(255,255,255,0.08)';
-      for (let x = 12; x < rect.width; x += 22) {
-        for (let y = 12; y < rect.height; y += 22) {
-          ctx.beginPath();
-          ctx.arc(x, y, 1.5, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
 
-      // نص فوق الطبقة القابلة للخدش
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 18px system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText('مرّر إصبعك هنا للخدش', rect.width / 2, rect.height / 2);
+      ctx.fillText('احك هنا لفتح الهدية', rect.width / 2, rect.height / 2);
     }
 
-    function getPos(e) {
+    function getPoint(e) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+      return { x, y };
     }
 
-    function scratchAt(e) {
-      if (!isDrawing || isCompleted) return;
-      const pos = getPos(e);
+    function scratchMove(e) {
+      if (!isScratching || isOpened) return;
+      const pt = getPoint(e);
 
       ctx.globalCompositeOperation = 'destination-out';
       ctx.beginPath();
-      ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2);
+      ctx.arc(pt.x, pt.y, 25, 0, Math.PI * 2);
       ctx.fill();
 
-      checkScratchProgress();
+      checkClearedPercent();
     }
 
-    function checkScratchProgress() {
-      const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-      let transparentCount = 0;
-      const totalPixels = pixels.length / 4;
+    function checkClearedPercent() {
+      const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+      let cleared = 0;
+      const sampleTotal = data.length / 16;
 
-      // فحص عينة كل 4 بكسلات لتسريع الأداء على الهاتف
-      for (let i = 3; i < pixels.length; i += 16) {
-        if (pixels[i] === 0) transparentCount++;
+      for (let i = 3; i < data.length; i += 16) {
+        if (data[i] === 0) cleared++;
       }
 
-      const clearedRatio = (transparentCount * 4) / totalPixels;
-      if (clearedRatio >= 0.5) {
-        revealFullCard();
+      const ratio = cleared / sampleTotal;
+      if (ratio >= 0.48) {
+        openGift();
       }
     }
 
-    function revealFullCard() {
-      isCompleted = true;
+    function openGift() {
+      isOpened = true;
       canvas.classList.add('revealed');
-      spawnConfetti();
-    }
-
-    function spawnConfetti() {
-      const colors = ['#f97316', '#22c55e', '#3b82f6', '#eab308', '#ec4899'];
-      for (let i = 0; i < 28; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti';
-        piece.style.left = Math.random() * 100 + 'vw';
-        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
-        piece.style.animationDelay = (Math.random() * 0.4) + 's';
-        document.body.appendChild(piece);
-        setTimeout(() => piece.remove(), 2200);
+      statusNote.textContent = 'تم فتح الكرت بنجاح';
+      if (!celebrated) {
+        celebrated = true;
+        launchIcons();
       }
     }
 
-    function copyCode() {
-      navigator.clipboard?.writeText('WIN25').catch(() => {});
+    function launchIcons() {
+      const icons = ['❤️', '💖', '✨', '🎁', '🌸'];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'pop-item';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 94 + 'vw';
+        el.style.animationDelay = (Math.random() * 0.45) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2400);
+      }
     }
 
-    function resetCard() {
-      initCanvas();
+    function resetGift() {
+      setupCard();
     }
 
-    canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratchAt(e); });
-    window.addEventListener('mouseup', () => { isDrawing = false; });
-    canvas.addEventListener('mousemove', scratchAt);
+    canvas.addEventListener('mousedown', (e) => { isScratching = true; scratchMove(e); });
+    window.addEventListener('mouseup', () => { isScratching = false; });
+    canvas.addEventListener('mousemove', scratchMove);
 
-    canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratchAt(e); }, { passive: true });
-    window.addEventListener('touchend', () => { isDrawing = false; });
-    canvas.addEventListener('touchmove', scratchAt, { passive: true });
+    canvas.addEventListener('touchstart', (e) => { isScratching = true; scratchMove(e); }, { passive: true });
+    window.addEventListener('touchend', () => { isScratching = false; });
+    canvas.addEventListener('touchmove', scratchMove, { passive: true });
 
-    window.addEventListener('load', initCanvas);
-    window.addEventListener('resize', initCanvas);
+    window.addEventListener('load', setupCard);
+    window.addEventListener('resize', setupCard);
   </script>
 </body>
 </html>
