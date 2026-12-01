@@ -293,6 +293,7 @@
     let isOpened = false;
     let celebrated = false;
     let lastPoint = null;
+    let checkTimer = null;
 
     function setupCard() {
       const rect = area.getBoundingClientRect();
@@ -311,7 +312,6 @@
 
       ctx.globalCompositeOperation = 'source-over';
 
-      // طبقة معدنية وردية-ذهبية فاخرة
       const foilGrad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
       foilGrad.addColorStop(0, '#f472b6');
       foilGrad.addColorStop(0.45, '#fb7185');
@@ -320,7 +320,6 @@
       ctx.fillStyle = foilGrad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // لمعان قطري ناعم
       const sheen = ctx.createLinearGradient(0, 0, rect.width * 0.85, rect.height * 0.85);
       sheen.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
       sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
@@ -328,7 +327,6 @@
       ctx.fillStyle = sheen;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      // نقاط بريق صغيرة على الطبقة
       for (let i = 0; i < 34; i++) {
         const sx = ((i * 53) % Math.max(100, Math.floor(rect.width - 24))) + 12;
         const sy = ((i * 37) % Math.max(100, Math.floor(rect.height - 24))) + 12;
@@ -338,12 +336,10 @@
         ctx.fill();
       }
 
-      // إطار داخلي رفيع
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
       ctx.lineWidth = 1.5;
       ctx.strokeRect(11, 11, rect.width - 22, rect.height - 22);
 
-      // إشارة دائرية خفيفة في المنتصف + نص واضح
       ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
       ctx.lineWidth = 1.5;
       ctx.beginPath();
@@ -356,7 +352,7 @@
       ctx.textBaseline = 'middle';
       ctx.shadowColor = 'rgba(136, 19, 55, 0.35)';
       ctx.shadowBlur = 8;
-      ctx.fillText('احك هنا لفتح الهدية', rect.width / 2, rect.height / 2);
+      ctx.fillText('حك هنا لفتح الهدية', rect.width / 2, rect.height / 2);
       ctx.shadowBlur = 0;
     }
 
@@ -369,27 +365,43 @@
       };
     }
 
-    function drawStroke(fromPt, toPt) {
+    // حركة سلسة بدون تقطّع عبر تعبئة نقاط متقاربة على طول المسار
+    function drawSmoothScratch(fromPt, toPt) {
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
-      ctx.lineWidth = 48;
-      ctx.beginPath();
-      ctx.moveTo(fromPt.x, fromPt.y);
-      ctx.lineTo(toPt.x, toPt.y);
-      ctx.stroke();
+      const dx = toPt.x - fromPt.x;
+      const dy = toPt.y - fromPt.y;
+      const dist = Math.hypot(dx, dy);
+      const stepSize = 5;
+      const steps = Math.max(1, Math.ceil(dist / stepSize));
+      const radius = 25;
+
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        const px = fromPt.x + dx * t;
+        const py = fromPt.y + dy * t;
+        ctx.beginPath();
+        ctx.arc(px, py, radius, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
     function scratchMove(e) {
       if (!isScratching || isOpened) return;
       const pt = getPoint(e);
       const startPt = lastPoint || pt;
-      drawStroke(startPt, pt);
+      drawSmoothScratch(startPt, pt);
       lastPoint = pt;
-      checkClearedPercent();
+
+      if (!checkTimer) {
+        checkTimer = setTimeout(() => {
+          checkTimer = null;
+          checkClearedPercent();
+        }, 70);
+      }
     }
 
     function checkClearedPercent() {
+      if (isOpened) return;
       const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
       let cleared = 0;
       const sampleTotal = data.length / 16;
