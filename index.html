@@ -4,18 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>هدية خاصة لك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-1: #fff5f7;
+      --bg-2: #ffe4e9;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --crimson-dark: #7f1028;
+      --crimson-mid: #b91c3c;
+      --crimson-bright: #e11d48;
+      --gold-soft: #fde68a;
+      --border-soft: rgba(244, 114, 182, 0.28);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top right, #ffe4ec, #fff1f2 45%, #fde8e1 100%);
-      color: #4a1525;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(251, 113, 133, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 85%, rgba(251, 191, 36, 0.20), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      color: var(--crimson-dark);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -24,60 +41,103 @@
     }
 
     .gift-card {
+      position: relative;
       width: 100%;
       max-width: 420px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
-      border: 2px solid #fbcfe8;
-      border-radius: 28px;
-      padding: 26px 22px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 30px;
+      padding: 28px 22px 24px;
       text-align: center;
-      box-shadow: 0 22px 50px rgba(190, 24, 93, 0.14);
+      box-shadow:
+        0 24px 60px rgba(159, 18, 57, 0.14),
+        0 4px 16px rgba(159, 18, 57, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
-    .gift-tag {
-      display: inline-block;
-      background: #ffe4e6;
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #ffe4e6, #fff1f2);
       color: #be123c;
       border: 1px solid #fecdd3;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 800;
+      letter-spacing: 0.2px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.08);
     }
 
     h1 {
-      font-size: 24px;
-      color: #881337;
-      margin-bottom: 8px;
+      font-size: 25px;
+      font-weight: 900;
+      color: #6b0f23;
+      margin-bottom: 6px;
     }
 
     p.hint {
-      font-size: 14px;
-      color: #9f1239;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #881337;
       opacity: 0.85;
-      line-height: 1.6;
+      line-height: 1.65;
       margin-bottom: 20px;
+    }
+
+    .scratch-frame {
+      position: relative;
+      padding: 5px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, rgba(251, 113, 133, 0.45), rgba(251, 191, 36, 0.55), rgba(244, 114, 182, 0.45));
+      box-shadow: 0 14px 30px rgba(190, 24, 93, 0.16);
+      margin-bottom: 16px;
     }
 
     .scratch-area {
       position: relative;
       width: 100%;
-      height: 215px;
+      height: 220px;
       border-radius: 22px;
       overflow: hidden;
-      background: linear-gradient(145deg, #dc2626, #991b1b);
-      border: 2px solid #fca5a5;
+      background:
+        radial-gradient(circle at top, rgba(255, 255, 255, 0.14), transparent 60%),
+        linear-gradient(155deg, #dc2626 0%, #9f1239 58%, #7f1028 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 20px 16px;
       user-select: none;
       -webkit-user-select: none;
-      box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.2);
-      margin-bottom: 18px;
+    }
+
+    .scratch-area::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 16px;
+      border: 1px dashed rgba(254, 240, 138, 0.42);
+      pointer-events: none;
+    }
+
+    .reveal-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+      transform: scale(0.95);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scratch-area.unlocked .reveal-content {
+      transform: scale(1);
     }
 
     .main-wish {
@@ -85,18 +145,19 @@
       font-weight: 900;
       color: #ffffff;
       line-height: 1.45;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      margin-bottom: 10px;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
     .sub-wish {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      color: #fef08a;
-      background: rgba(0, 0, 0, 0.22);
-      padding: 6px 16px;
+      color: var(--gold-soft);
+      background: rgba(24, 4, 10, 0.35);
+      border: 1px solid rgba(254, 240, 138, 0.3);
+      padding: 6px 18px;
       border-radius: 999px;
       line-height: 1.4;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     canvas#scratchCanvas {
@@ -107,7 +168,11 @@
       touch-action: none;
       cursor: grab;
       z-index: 2;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.5s ease;
+    }
+
+    canvas#scratchCanvas:active {
+      cursor: grabbing;
     }
 
     canvas#scratchCanvas.revealed {
@@ -115,30 +180,55 @@
       pointer-events: none;
     }
 
-    .status-note {
-      font-size: 13px;
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .status-text {
+      font-size: 12.5px;
       font-weight: 700;
-      color: #be123c;
-      min-height: 20px;
-      margin-bottom: 12px;
+      color: #9f1239;
+      white-space: nowrap;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #ffe4e6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      border-radius: 999px;
+      transition: width 0.18s ease;
     }
 
     .replay-btn {
       width: 100%;
-      padding: 13px;
+      padding: 14px 18px;
       border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #e11d48, #be123c);
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson-mid));
       color: #ffffff;
       font-size: 15px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(225, 29, 72, 0.25);
-      transition: transform 0.15s ease, opacity 0.2s ease;
+      box-shadow: 0 12px 24px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .replay-btn:hover {
-      opacity: 0.95;
+      filter: brightness(1.04);
+      box-shadow: 0 14px 28px rgba(225, 29, 72, 0.34);
     }
 
     .replay-btn:active {
@@ -147,16 +237,20 @@
 
     .pop-item {
       position: fixed;
-      top: -20px;
+      top: -24px;
       font-size: 20px;
       pointer-events: none;
       z-index: 99;
-      animation: dropGift 2.1s linear forwards;
+      animation: dropGift 2.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
     }
 
     @keyframes dropGift {
-      to {
-        transform: translateY(108vh) rotate(360deg);
+      0% {
+        transform: translateY(0) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108vh) rotate(420deg) scale(1.1);
         opacity: 0;
       }
     }
@@ -164,17 +258,26 @@
 </head>
 <body>
   <div class="gift-card">
-    <span class="gift-tag">مفاجأة صغيرة لك</span>
+    <div class="top-pill">✦ مفاجأة صغيرة لك</div>
     <h1>بطاقة إهداء خاصة</h1>
     <p class="hint">مرّر إصبعك على الكرت ليكشف لك الرسالة المخبأة بداخله.</p>
 
-    <div class="scratch-area" id="scratchArea">
-      <div class="main-wish">انت أجمل ايمان في العالم</div>
-      <div class="sub-wish">تحيا امووووووووونتي</div>
-      <canvas id="scratchCanvas"></canvas>
+    <div class="scratch-frame">
+      <div class="scratch-area" id="scratchArea">
+        <div class="reveal-content">
+          <div class="main-wish">انت أجمل ايمان في العالم</div>
+          <div class="sub-wish">تحيا امووووووووونتي</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
     </div>
 
-    <div class="status-note" id="statusNote">اسحب بإصبعك فوق الكرت</div>
+    <div class="progress-wrap">
+      <span class="status-text" id="statusText">اسحب بإصبعك فوق الكرت</span>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
 
     <button class="replay-btn" type="button" onclick="resetGift()">إعادة إغلاق الكرت</button>
   </div>
@@ -183,11 +286,13 @@
     const canvas = document.getElementById('scratchCanvas');
     const ctx = canvas.getContext('2d');
     const area = document.getElementById('scratchArea');
-    const statusNote = document.getElementById('statusNote');
+    const statusText = document.getElementById('statusText');
+    const progressFill = document.getElementById('progressFill');
 
     let isScratching = false;
     let isOpened = false;
     let celebrated = false;
+    let lastPoint = null;
 
     function setupCard() {
       const rect = area.getBoundingClientRect();
@@ -198,44 +303,89 @@
 
       isOpened = false;
       celebrated = false;
+      lastPoint = null;
+      area.classList.remove('unlocked');
       canvas.classList.remove('revealed');
-      statusNote.textContent = 'اسحب بإصبعك فوق الكرت';
+      statusText.textContent = 'اسحب بإصبعك فوق الكرت';
+      progressFill.style.width = '0%';
+
       ctx.globalCompositeOperation = 'source-over';
 
+      // طبقة معدنية وردية-ذهبية فاخرة
       const foilGrad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
       foilGrad.addColorStop(0, '#f472b6');
-      foilGrad.addColorStop(0.5, '#fb7185');
-      foilGrad.addColorStop(1, '#f59e0b');
+      foilGrad.addColorStop(0.45, '#fb7185');
+      foilGrad.addColorStop(0.78, '#f59e0b');
+      foilGrad.addColorStop(1, '#fbbf24');
       ctx.fillStyle = foilGrad;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(10, 10, rect.width - 20, rect.height - 20);
+      // لمعان قطري ناعم
+      const sheen = ctx.createLinearGradient(0, 0, rect.width * 0.85, rect.height * 0.85);
+      sheen.addColorStop(0, 'rgba(255, 255, 255, 0.28)');
+      sheen.addColorStop(0.5, 'rgba(255, 255, 255, 0.04)');
+      sheen.addColorStop(1, 'rgba(255, 255, 255, 0.20)');
+      ctx.fillStyle = sheen;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      // نقاط بريق صغيرة على الطبقة
+      for (let i = 0; i < 34; i++) {
+        const sx = ((i * 53) % Math.max(100, Math.floor(rect.width - 24))) + 12;
+        const sy = ((i * 37) % Math.max(100, Math.floor(rect.height - 24))) + 12;
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.45)' : 'rgba(254,249,195,0.45)';
+        ctx.beginPath();
+        ctx.arc(sx, sy, (i % 3) + 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // إطار داخلي رفيع
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(11, 11, rect.width - 22, rect.height - 22);
+
+      // إشارة دائرية خفيفة في المنتصف + نص واضح
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(rect.width / 2, rect.height / 2, 54, 0, Math.PI * 2);
+      ctx.stroke();
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 18px system-ui, sans-serif';
+      ctx.font = '800 18px "Cairo", system-ui, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+      ctx.shadowColor = 'rgba(136, 19, 55, 0.35)';
+      ctx.shadowBlur = 8;
       ctx.fillText('احك هنا لفتح الهدية', rect.width / 2, rect.height / 2);
+      ctx.shadowBlur = 0;
     }
 
     function getPoint(e) {
       const rect = canvas.getBoundingClientRect();
-      const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-      const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
-      return { x, y };
+      const client = e.touches && e.touches.length ? e.touches[0] : e;
+      return {
+        x: client.clientX - rect.left,
+        y: client.clientY - rect.top
+      };
+    }
+
+    function drawStroke(fromPt, toPt) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 48;
+      ctx.beginPath();
+      ctx.moveTo(fromPt.x, fromPt.y);
+      ctx.lineTo(toPt.x, toPt.y);
+      ctx.stroke();
     }
 
     function scratchMove(e) {
       if (!isScratching || isOpened) return;
       const pt = getPoint(e);
-
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(pt.x, pt.y, 25, 0, Math.PI * 2);
-      ctx.fill();
-
+      const startPt = lastPoint || pt;
+      drawStroke(startPt, pt);
+      lastPoint = pt;
       checkClearedPercent();
     }
 
@@ -249,15 +399,20 @@
       }
 
       const ratio = cleared / sampleTotal;
-      if (ratio >= 0.48) {
+      const percent = Math.min(100, Math.round((ratio / 0.45) * 100));
+      progressFill.style.width = percent + '%';
+
+      if (ratio >= 0.45) {
         openGift();
       }
     }
 
     function openGift() {
       isOpened = true;
+      progressFill.style.width = '100%';
+      area.classList.add('unlocked');
       canvas.classList.add('revealed');
-      statusNote.textContent = 'تم فتح الكرت بنجاح';
+      statusText.textContent = 'تم فتح الكرت بنجاح';
       if (!celebrated) {
         celebrated = true;
         launchIcons();
@@ -266,14 +421,14 @@
 
     function launchIcons() {
       const icons = ['❤️', '💖', '✨', '🎁', '🌸'];
-      for (let i = 0; i < 24; i++) {
+      for (let i = 0; i < 26; i++) {
         const el = document.createElement('div');
         el.className = 'pop-item';
         el.textContent = icons[Math.floor(Math.random() * icons.length)];
         el.style.left = Math.random() * 94 + 'vw';
         el.style.animationDelay = (Math.random() * 0.45) + 's';
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 2400);
+        setTimeout(() => el.remove(), 2500);
       }
     }
 
@@ -281,12 +436,26 @@
       setupCard();
     }
 
-    canvas.addEventListener('mousedown', (e) => { isScratching = true; scratchMove(e); });
-    window.addEventListener('mouseup', () => { isScratching = false; });
+    canvas.addEventListener('mousedown', (e) => {
+      isScratching = true;
+      lastPoint = getPoint(e);
+      scratchMove(e);
+    });
+    window.addEventListener('mouseup', () => {
+      isScratching = false;
+      lastPoint = null;
+    });
     canvas.addEventListener('mousemove', scratchMove);
 
-    canvas.addEventListener('touchstart', (e) => { isScratching = true; scratchMove(e); }, { passive: true });
-    window.addEventListener('touchend', () => { isScratching = false; });
+    canvas.addEventListener('touchstart', (e) => {
+      isScratching = true;
+      lastPoint = getPoint(e);
+      scratchMove(e);
+    }, { passive: true });
+    window.addEventListener('touchend', () => {
+      isScratching = false;
+      lastPoint = null;
+    });
     canvas.addEventListener('touchmove', scratchMove, { passive: true });
 
     window.addEventListener('load', setupCard);
